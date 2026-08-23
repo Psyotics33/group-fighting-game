@@ -1,0 +1,30 @@
+extends State
+
+@export var idle_state: State
+@export var jump_state: State
+@export var move_state: State
+@export var movement: movement_component
+#@export var land_state: State
+
+
+func enter() -> void:
+	super()
+
+func process_input(_event: InputEvent) -> State:
+	#if Input.is_action_pressed("jump") and parent.coyote_time == true:
+		#return jump_state 
+	if Input.is_action_pressed("down_p%s" %[parent.player_id]) and Input.is_action_pressed("jump_p%s" %[parent.player_id]):
+		parent.set_collision_mask_value(6, false)
+	else:
+		parent.set_collision_mask_value(6, true)
+	return null
+
+func process_physics(delta: float) -> State:
+	movement.apply_gravity(delta)
+	
+	movement.move(delta)
+	
+	if parent.is_on_floor():
+		return move_state
+	
+	return null
