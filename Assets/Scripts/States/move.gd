@@ -19,7 +19,9 @@ func process_input(_event: InputEvent) -> State:
 	return null
 
 func process_physics(delta: float) -> State:
-	movement.move(delta)
+	var move_direction: float = Input.get_axis("left_p%s" %[parent.player_id], "right_p%s" %[parent.player_id])
+	
+	movement.move(delta, move_direction)
 	
 	if parent.velocity.x == 0:
 		return idle_state

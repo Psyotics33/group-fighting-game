@@ -3,6 +3,7 @@ extends State
 @export var idle_state: State
 @export var jump_state: State
 @export var move_state: State
+@export var land_state: State
 @export var movement: movement_component
 #@export var land_state: State
 
@@ -20,11 +21,13 @@ func process_input(_event: InputEvent) -> State:
 	return null
 
 func process_physics(delta: float) -> State:
+	var move_direction: float = Input.get_axis("left_p%s" %[parent.player_id], "right_p%s" %[parent.player_id])
+	
 	movement.apply_gravity(delta)
 	
-	movement.move(delta)
+	movement.move(delta, move_direction)
 	
 	if parent.is_on_floor():
-		return move_state
+		return land_state
 	
 	return null

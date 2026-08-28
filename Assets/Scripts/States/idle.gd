@@ -20,7 +20,9 @@ func process_input(_event: InputEvent) -> State:
 	
 	return null
 
-func process_physics(_delta: float) -> State:
+func process_physics(delta: float) -> State:
+	movement.move(delta, 0)
+	
 	if !parent.is_on_floor():
 		return fall_state
 	return null

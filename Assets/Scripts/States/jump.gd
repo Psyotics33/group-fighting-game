@@ -14,11 +14,13 @@ func process_input(_event: InputEvent) -> State:
 	return null
 
 func process_physics(delta: float) -> State:
+	var move_direction: float = Input.get_axis("left_p%s" %[parent.player_id], "right_p%s" %[parent.player_id])
+	
 	movement.apply_gravity(delta)
 	
 	if parent.velocity.y >= 0:
 		return fall_state
 	
-	movement.move(delta)
+	movement.move(delta, move_direction)
 	
 	return null
