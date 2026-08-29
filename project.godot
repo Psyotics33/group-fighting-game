@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="groupe-fighting-game"
-run/main_scene="uid://wgpl57a7ndwv"
+run/main_scene="uid://ckm1p1kleandh"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=240
 config/icon="res://icon.svg"

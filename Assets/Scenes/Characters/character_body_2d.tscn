@@ -14,6 +14,18 @@
 [ext_resource type="Script" uid="uid://oa2f7vg6m7r1" path="res://Assets/Scripts/States/land.gd" id="10_2q0rt"]
 [ext_resource type="Script" uid="uid://bbxoa08p4im1u" path="res://Assets/Scripts/Components/movement_component.gd" id="12_2q0rt"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8rn8"]
+atlas = ExtResource("2_f163v")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiwin"]
+atlas = ExtResource("2_f163v")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1kx6"]
+atlas = ExtResource("2_f163v")
+region = Rect2(64, 96, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_2q0rt"]
 atlas = ExtResource("2_f163v")
 region = Rect2(0, 0, 32, 32)
@@ -29,6 +41,18 @@ region = Rect2(64, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_njmi7"]
 atlas = ExtResource("2_f163v")
 region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn6id"]
+atlas = ExtResource("2_f163v")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31uey"]
+atlas = ExtResource("2_f163v")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2siyo"]
+atlas = ExtResource("2_f163v")
+region = Rect2(64, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wps8a"]
 atlas = ExtResource("2_f163v")
@@ -66,6 +90,20 @@ region = Rect2(224, 32, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_x8rn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiwin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1kx6")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_2q0rt")
 }, {
 "duration": 1.0,
@@ -79,6 +117,20 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sn6id")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31uey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2siyo")
+}],
+"loop": 1,
+"name": &"jump",
 "speed": 5.0
 }, {
 "frames": [{
@@ -142,6 +194,35 @@ tracks/1/keys = {
 "values": [0]
 }
 
+[sub_resource type="Animation" id="Animation_pnmwc"]
+resource_name = "fall"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orientation/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Orientation/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
 [sub_resource type="Animation" id="Animation_tn6m2"]
 resource_name = "idle"
 length = 0.800020011921227
@@ -170,6 +251,35 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_cgyfl"]
+resource_name = "jump"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orientation/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Orientation/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_f163v"]
@@ -205,7 +315,9 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f163v"]
 _data = {
 &"RESET": SubResource("Animation_e8l45"),
+&"fall": SubResource("Animation_pnmwc"),
 &"idle": SubResource("Animation_tn6m2"),
+&"jump": SubResource("Animation_cgyfl"),
 &"move": SubResource("Animation_f163v")
 }
 
@@ -262,7 +374,7 @@ jump_state = NodePath("../Jump")
 move_state = NodePath("../Move")
 land_state = NodePath("../Land")
 movement = NodePath("../../MovementComponent")
-animation_name = "move"
+animation_name = "fall"
 
 [node name="Move" type="Node" parent="StateMachine" unique_id=978108545 node_paths=PackedStringArray("idle_state", "jump_state", "fall_state", "movement")]
 script = ExtResource("7_tn6m2")
@@ -277,7 +389,7 @@ script = ExtResource("8_f163v")
 idle_state = NodePath("../Idle")
 fall_state = NodePath("../Fall")
 movement = NodePath("../../MovementComponent")
-animation_name = "idle"
+animation_name = "jump"
 
 [node name="Death" type="Node" parent="StateMachine" unique_id=989942135 node_paths=PackedStringArray("movement")]
 script = ExtResource("6_y7b12")
