@@ -9,8 +9,8 @@ func enter() -> void:
 	movement.jump()
 
 func process_input(_event: InputEvent) -> State:
-	if Input.is_action_just_released("jump_p%s" %[parent.player_id]):
-		parent.velocity.y = 0.0
+	#if Input.is_action_just_released("jump_p%s" %[parent.player_id]):
+		#parent.velocity.y = 0.0
 	return null
 
 func process_physics(delta: float) -> State:
