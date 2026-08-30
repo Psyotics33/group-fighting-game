@@ -3,6 +3,7 @@ extends State
 @export var idle_state: State
 @export var jump_state: State
 @export var fall_state: State
+@export var attack_state: State
 @export var movement: movement_component
 
 func enter() -> void:
@@ -16,6 +17,8 @@ func process_input(_event: InputEvent) -> State:
 		parent.set_collision_mask_value(6, true)
 	if Input.is_action_pressed("jump_p%s" %[parent.player_id]) and parent.is_on_floor():
 		return jump_state
+	if Input.is_action_pressed("base_attack_p%s" %[parent.player_id]):
+		return attack_state
 	return null
 
 func process_physics(delta: float) -> State:

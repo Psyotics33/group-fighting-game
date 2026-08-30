@@ -10,6 +10,7 @@ signal healing(healing_amount: int)
 signal taking_damage(damage: int)
 
 func take_damage(damage: int) -> void:
+	print("ouch")
 	emit_signal("taking_damage", damage)
 	current_health -= damage
 	if current_health <= 0:

@@ -15,9 +15,9 @@ func _physics_process(_delta: float) -> void:
 	
 	parent.move_and_slide()
 
-func apply_gravity(delta: float) -> void:
+func apply_gravity(delta: float, multiplier: float) -> void:
 	if parent.velocity.y < parent.gravity:
-		parent.velocity.y = move_toward(parent.velocity.y, parent.gravity, gravity_acceleration) * delta * 60
+		parent.velocity.y = move_toward(parent.velocity.y, parent.gravity, gravity_acceleration * multiplier) * delta * 60
 	else:
 		parent.velocity.y = parent.gravity
 	

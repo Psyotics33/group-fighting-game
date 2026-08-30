@@ -1,16 +1,20 @@
 extends State
 
 @export var movement: movement_component
+@export var death_time: int = 60
+
+var death_timer: float = death_time
 
 func enter() -> void:
 	super()
 
 func process_physics(delta: float) -> State:
-	movement.apply_gravity(delta)
+	movement.apply_gravity(delta, 1)
 	
-	if abs(parent.velocity.x) > 0.0:
-		parent.velocity.x = move_toward(parent.velocity.x, 0.0, parent.decelaration) * delta * 60
-	else:
-		parent.velocity.x = 0.0
+	movement.move(delta, 0)
+	
+	death_timer -= 1 * delta * 60
+	if death_timer <= 0:
+		parent.queue_free()
 	
 	return null
