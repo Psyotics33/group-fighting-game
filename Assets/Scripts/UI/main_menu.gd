@@ -4,7 +4,7 @@ extends Control
 @onready var settings: Panel = $settings
 
 
-func _ready():
+func _ready() -> void:
 	v_box_container.visible = true
 	settings.visible = false
 

@@ -24,7 +24,9 @@ func process_input(_event: InputEvent) -> State:
 	return null
 
 func process_physics(delta: float) -> State:
-	movement.move(delta, 0)
+	var move_direction: float = Input.get_axis("left_p%s" %[parent.player_id], "right_p%s" %[parent.player_id])
+	
+	movement.move(delta, move_direction)
 	
 	if !parent.is_on_floor():
 		cloud_puff.emitting = false
