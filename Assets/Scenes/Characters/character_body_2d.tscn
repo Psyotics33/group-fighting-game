@@ -163,6 +163,13 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2q0rt"]
+load_path = "res://.godot/imported/cloud_puff.png-89c900011dca59169593886b3ff5cce2.ctex"
+
+[sub_resource type="Curve" id="Curve_xd8oo"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xd8oo"]
 radius = 9.0
 height = 28.0
@@ -344,6 +351,23 @@ position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_xd8oo")
 animation = &"idle"
 
+[node name="CloudPuff" type="CPUParticles2D" parent="Orientation" unique_id=927201375]
+emitting = false
+amount = 15
+texture = SubResource("CompressedTexture2D_2q0rt")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+randomness = 1.0
+lifetime_randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(10, 1)
+direction = Vector2(-1, -1)
+gravity = Vector2(-50, -50)
+initial_velocity_max = 50.0
+scale_amount_min = 0.2
+scale_amount_curve = SubResource("Curve_xd8oo")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1373140717]
 position = Vector2(0, -14)
 shape = SubResource("CapsuleShape2D_xd8oo")
@@ -384,11 +408,12 @@ fall_state = NodePath("../Fall")
 movement = NodePath("../../MovementComponent")
 animation_name = "move"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=1082723297 node_paths=PackedStringArray("idle_state", "fall_state", "movement")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1082723297 node_paths=PackedStringArray("idle_state", "fall_state", "movement", "cloud_puff")]
 script = ExtResource("8_f163v")
 idle_state = NodePath("../Idle")
 fall_state = NodePath("../Fall")
 movement = NodePath("../../MovementComponent")
+cloud_puff = NodePath("../../Orientation/CloudPuff")
 animation_name = "jump"
 
 [node name="Death" type="Node" parent="StateMachine" unique_id=989942135 node_paths=PackedStringArray("movement")]
@@ -396,12 +421,14 @@ script = ExtResource("6_y7b12")
 movement = NodePath("../../MovementComponent")
 animation_name = "idle"
 
-[node name="Land" type="Node" parent="StateMachine" unique_id=1604713552 node_paths=PackedStringArray("fall_state", "move_state", "jump_state", "movement")]
+[node name="Land" type="Node" parent="StateMachine" unique_id=1604713552 node_paths=PackedStringArray("fall_state", "move_state", "jump_state", "movement", "cloud_puff")]
 script = ExtResource("10_2q0rt")
 fall_state = NodePath("../Fall")
 move_state = NodePath("../Move")
 jump_state = NodePath("../Jump")
 movement = NodePath("../../MovementComponent")
+cloud_puff = NodePath("../../Orientation/CloudPuff")
+recovery = 5
 animation_name = "idle"
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1336823742 node_paths=PackedStringArray("health")]

@@ -3,9 +3,11 @@ extends State
 @export var idle_state: State
 @export var fall_state: State
 @export var movement: movement_component
+@export var cloud_puff: CPUParticles2D
 
 func enter() -> void:
 	super()
+	cloud_puff.emitting = true
 	movement.jump()
 
 func process_input(_event: InputEvent) -> State:
@@ -19,6 +21,7 @@ func process_physics(delta: float) -> State:
 	movement.apply_gravity(delta)
 	
 	if parent.velocity.y >= 0:
+		cloud_puff.emitting = false
 		return fall_state
 	
 	movement.move(delta, move_direction)
