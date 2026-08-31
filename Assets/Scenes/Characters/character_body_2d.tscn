@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bmjqv6417860j" path="res://Assets/Sprites/Characters/Sprite-0002.webp" id="2_f163v"]
 [ext_resource type="Script" uid="uid://cqllm4kyb8kll" path="res://Assets/Scripts/States/state_machine.gd" id="2_l6wgd"]
 [ext_resource type="Script" uid="uid://dw3gw5bs4lo54" path="res://Assets/Scripts/Components/health_component.gd" id="2_uqcks"]
+[ext_resource type="Shader" uid="uid://xc4isjudhdl4" path="res://Assets/Sprites/Shaders/blink.gdshader" id="2_wps8a"]
 [ext_resource type="Script" uid="uid://biqaeyyn030gv" path="res://Assets/Scripts/States/state.gd" id="3_mlqdj"]
 [ext_resource type="Script" uid="uid://rn54bthpnqxj" path="res://Assets/Scripts/Components/hit_box_component.gd" id="3_upn5y"]
 [ext_resource type="Script" uid="uid://b7y1qmaatcvjs" path="res://Assets/Scripts/States/idle.gd" id="4_fhlrb"]
@@ -15,6 +16,13 @@
 [ext_resource type="Script" uid="uid://oa2f7vg6m7r1" path="res://Assets/Scripts/States/land.gd" id="10_2q0rt"]
 [ext_resource type="Script" uid="uid://bbxoa08p4im1u" path="res://Assets/Scripts/Components/movement_component.gd" id="12_2q0rt"]
 [ext_resource type="Script" uid="uid://xuytlpbhqoe0" path="res://Assets/Scripts/States/attack.gd" id="12_c8vmo"]
+[ext_resource type="Script" uid="uid://dykm56mjcy3mh" path="res://Assets/Scripts/States/hit.gd" id="14_df2mx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xd8oo"]
+resource_local_to_scene = true
+shader = ExtResource("2_wps8a")
+shader_parameter/blink_colour = Color(1, 1, 1, 1)
+shader_parameter/blink_intensity = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pnmwc"]
 atlas = ExtResource("2_f163v")
@@ -52,6 +60,18 @@ region = Rect2(32, 64, 32, 32)
 atlas = ExtResource("2_f163v")
 region = Rect2(0, 64, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k5pu"]
+atlas = ExtResource("2_f163v")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0r68"]
+atlas = ExtResource("2_f163v")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwqep"]
+atlas = ExtResource("2_f163v")
+region = Rect2(64, 96, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_x8rn8"]
 atlas = ExtResource("2_f163v")
 region = Rect2(0, 96, 32, 32)
@@ -63,6 +83,22 @@ region = Rect2(32, 96, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_b1kx6"]
 atlas = ExtResource("2_f163v")
 region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr3qo"]
+atlas = ExtResource("2_f163v")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs6k1"]
+atlas = ExtResource("2_f163v")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74j8v"]
+atlas = ExtResource("2_f163v")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opqqe"]
+atlas = ExtResource("2_f163v")
+region = Rect2(32, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2q0rt"]
 atlas = ExtResource("2_f163v")
@@ -160,6 +196,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_1k5pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0r68")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwqep")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_x8rn8")
 }, {
 "duration": 1.0,
@@ -171,6 +221,26 @@ animations = [{
 "loop": 1,
 "name": &"fall",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr3qo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs6k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74j8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opqqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr3qo")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -286,6 +356,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HurtBox/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_pr3qo"]
 resource_name = "attack"
@@ -327,6 +409,47 @@ tracks/2/keys = {
 "values": [false, true]
 }
 
+[sub_resource type="Animation" id="Animation_d5ci8"]
+resource_name = "death"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orientation/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"death"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Orientation/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HurtBox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="Animation" id="Animation_pnmwc"]
 resource_name = "fall"
 length = 0.3000100044704974
@@ -354,6 +477,35 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_1k5pu"]
+resource_name = "hit"
+length = 0.5000100074507295
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orientation/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hit"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Orientation/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
 }
 
 [sub_resource type="Animation" id="Animation_tn6m2"]
@@ -449,7 +601,9 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_e8l45"),
 &"attack": SubResource("Animation_pr3qo"),
+&"death": SubResource("Animation_d5ci8"),
 &"fall": SubResource("Animation_pnmwc"),
+&"hit": SubResource("Animation_1k5pu"),
 &"idle": SubResource("Animation_tn6m2"),
 &"jump": SubResource("Animation_cgyfl"),
 &"move": SubResource("Animation_f163v")
@@ -474,6 +628,7 @@ movement = NodePath("MovementComponent")
 [node name="Orientation" type="Node2D" parent="." unique_id=164841546]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Orientation" unique_id=1693283855]
+material = SubResource("ShaderMaterial_xd8oo")
 position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_xd8oo")
 animation = &"idle"
@@ -499,6 +654,7 @@ scale_amount_curve = SubResource("Curve_xd8oo")
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("3_upn5y")
+knockback_force = 200.0
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://rn54bthpnqxj"
 
@@ -584,10 +740,18 @@ movement = NodePath("../../MovementComponent")
 recovery = 20
 animation_name = "attack"
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=1336823742 node_paths=PackedStringArray("health", "movement", "parent")]
+[node name="Hit" type="Node" parent="StateMachine" unique_id=433527891 node_paths=PackedStringArray("fall_state", "move_state", "movement")]
+script = ExtResource("14_df2mx")
+fall_state = NodePath("../Fall")
+move_state = NodePath("../Move")
+movement = NodePath("../../MovementComponent")
+animation_name = "hit"
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1336823742 node_paths=PackedStringArray("hit_state", "health", "movement", "parent")]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("4_mlqdj")
+hit_state = NodePath("../StateMachine/Hit")
 health = NodePath("../HealthComponent")
 movement = NodePath("../MovementComponent")
 parent = NodePath("..")
@@ -609,6 +773,7 @@ in_air_deceleration = 10.0
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1906075546]
 script = ExtResource("2_uqcks")
+max_health = 10
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_area_entered"]
 [connection signal="no_health" from="HealthComponent" to="." method="_on_health_component_no_health"]

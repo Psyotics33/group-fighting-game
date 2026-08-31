@@ -19,14 +19,17 @@ func process_physics(delta: float) -> State:
 	var move_direction: float = Input.get_axis("left_p%s" %[parent.player_id], "right_p%s" %[parent.player_id])
 	
 	if Input.is_action_pressed("down_p%s" %[parent.player_id]):
-		movement.apply_gravity(delta, 2)
+		movement.apply_gravity(delta, 2, 1.2)
 	else:
-		movement.apply_gravity(delta, 1)
+		movement.apply_gravity(delta, 1, 1)
 	
 	if parent.velocity.y >= 0:
-		cloud_puff.emitting = false
 		return fall_state
 	
 	movement.move(delta, move_direction)
 	
 	return null
+
+func exit() -> void:
+	cloud_puff.emitting = false
+	

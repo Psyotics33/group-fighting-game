@@ -5,7 +5,7 @@ class_name CharacterBase
 @export var state_machine: StateMachine
 @export var sprite: AnimatedSprite2D
 @export var orientation: Node2D
-@export var movement: Node
+@export var movement: movement_component
 
 @onready var direction : int = 1
 

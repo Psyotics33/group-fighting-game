@@ -1,6 +1,7 @@
 class_name hurtbox_component
 extends Area2D
 
+@export var hit_state: State
 @export var health: health_component
 @export var movement: movement_component
 @export var parent: CharacterBody2D
@@ -15,5 +16,7 @@ func _ready() -> void:
 	
 
 func _on_area_entered(hitbox: hitbox_component) -> void:
+	parent.state_machine.change_state(hit_state)
 	health.take_damage(hitbox.damage)
+	movement.knockback(hitbox.parent.direction, hitbox.knockback_force)
 	print(hitbox.damage)

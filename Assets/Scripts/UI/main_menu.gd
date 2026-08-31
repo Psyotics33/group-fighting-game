@@ -2,11 +2,13 @@ extends Control
 
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 @onready var settings: Panel = $settings
-
+@onready var start_button: Button = $VBoxContainer/StartButton
 
 func _ready() -> void:
 	v_box_container.visible = true
 	settings.visible = false
+	print(Input.get_connected_joypads())
+	start_button.grab_focus()
 
 func _on_start_button_pressed() -> void:
 	print("Start Game")

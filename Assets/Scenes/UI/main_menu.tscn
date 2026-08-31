@@ -50,6 +50,21 @@ corner_radius_bottom_left = 16
 corner_detail = 10
 shadow_size = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1qle"]
+bg_color = Color(0.65834004, 0.6583399, 0.6583399, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 10
+shadow_size = 1
+
 [node name="MainMenu" type="Control" unique_id=324167419]
 layout_mode = 3
 anchors_preset = 15
@@ -87,12 +102,14 @@ theme_override_constants/separation = 21
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_bb6au")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_lmbrl")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kl2x8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_e1qle")
 text = "Start
 "
 
@@ -100,12 +117,14 @@ text = "Start
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_bb6au")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_lmbrl")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kl2x8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_e1qle")
 text = "Settings
 
 "
@@ -114,12 +133,14 @@ text = "Settings
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_bb6au")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_lmbrl")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kl2x8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_e1qle")
 text = "Exit
 "
 

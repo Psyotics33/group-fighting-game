@@ -31,7 +31,6 @@ func process_physics(delta: float) -> State:
 	movement.move(delta, move_direction)
 	
 	if !parent.is_on_floor():
-		cloud_puff.emitting = false
 		return fall_state
 	return null
 
@@ -41,12 +40,14 @@ func process_frame(delta: float) -> State:
 	
 	recovery_timer -= 1 * delta * 60
 	if recovery_timer <= 0:
-		recovery_timer = recovery
-		cloud_puff.emitting = false
 		if wants_to_jump:
 			wants_to_jump = false
 			return jump_state
 		return move_state
 	
-	
 	return null
+
+func exit() -> void:
+	recovery_timer = recovery
+	cloud_puff.emitting = false
+	

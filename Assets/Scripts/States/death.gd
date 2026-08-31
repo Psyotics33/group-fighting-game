@@ -9,7 +9,7 @@ func enter() -> void:
 	super()
 
 func process_physics(delta: float) -> State:
-	movement.apply_gravity(delta, 1)
+	movement.apply_gravity(delta, 1, 1)
 	
 	movement.move(delta, 0)
 	
