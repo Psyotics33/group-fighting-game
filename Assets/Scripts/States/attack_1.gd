@@ -5,40 +5,45 @@ extends State
 @export var jump_state: State
 @export var movement: movement_component
 
-@export var recovery: int = 9
+@export var recovery: int = 24
 
 var recovery_timer: float = recovery
 var wants_to_jump: bool = false
 
 func enter() -> void:
+	recovery_timer = recovery
 	super()
 
 func process_input(_event: InputEvent) -> State:
-	if Input.is_action_pressed("down_p%s" %[parent.player_id]) and Input.is_action_pressed("jump_p%s" %[parent.player_id]):
+	if Input.is_action_pressed("down_p%s" %[parent.player_id]):
 		parent.set_collision_mask_value(6, false)
 	else:
 		parent.set_collision_mask_value(6, true)
 	
 	return null
 
-func process_physics(delta: float) -> State:
-	movement.move(delta, 0)
+func process_physics(_delta: float) -> State:
+	movement.stop()
 	
 	return null
 
 func process_frame(delta: float) -> State:
-	if Input.is_action_pressed("jump_p%s" %[parent.player_id]):
-		wants_to_jump = true
+	#if Input.is_action_pressed("jump_p%s" %[parent.player_id]):
+		#wants_to_jump = true
 	
 	recovery_timer -= 1 * delta * 60
 	if recovery_timer <= 0:
-		recovery_timer = recovery
+		exit()
 		if parent.is_on_floor():
-			if wants_to_jump:
-				wants_to_jump = false
-				return jump_state
+			#if wants_to_jump:
+				#wants_to_jump = false
+				#return jump_state
 			return move_state
 		else:
 			return fall_state
 	
 	return null
+
+func exit() -> void:
+	movement.stop()
+	recovery_timer = recovery

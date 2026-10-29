@@ -51,9 +51,17 @@ func move(delta: float, move_direction: float) -> void:
 		parent.velocity.x = movement
 	
 
+func dash(x_force: float, y_force: float, direction: int) -> void:
+	parent.velocity.x = x_force * direction
+	parent.velocity.y = -y_force
+
 func jump() -> void:
 	parent.velocity.y = -jump_force
 	
-func knockback(direction: int, force: float) -> void:
-	parent.velocity.x = force * direction
-	parent.velocity.y = -force
+func knockback(direction: int, x_force: float, y_force: float) -> void:
+	parent.velocity.x = x_force * direction
+	parent.velocity.y = -y_force
+
+func stop() -> void:
+	parent.velocity.x = 0
+	parent.velocity.y = 0

@@ -24,6 +24,7 @@ func process_physics(delta: float) -> State:
 		movement.apply_gravity(delta, 1, 1)
 	
 	if parent.velocity.y >= 0:
+		exit()
 		return fall_state
 	
 	movement.move(delta, move_direction)

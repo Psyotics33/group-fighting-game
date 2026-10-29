@@ -1,7 +1,7 @@
 extends State
 
 @export var movement: movement_component
-@export var death_time: int = 60
+@export var death_time: int = 144
 
 var death_timer: float = death_time
 
@@ -15,6 +15,6 @@ func process_physics(delta: float) -> State:
 	
 	death_timer -= 1 * delta * 60
 	if death_timer <= 0:
-		parent.queue_free()
+		pass
 	
 	return null

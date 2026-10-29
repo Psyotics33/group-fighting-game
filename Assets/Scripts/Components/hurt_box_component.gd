@@ -18,5 +18,5 @@ func _ready() -> void:
 func _on_area_entered(hitbox: hitbox_component) -> void:
 	parent.state_machine.change_state(hit_state)
 	health.take_damage(hitbox.damage)
-	movement.knockback(hitbox.parent.direction, hitbox.knockback_force)
+	movement.knockback(hitbox.parent.direction, hitbox.knockback_x_force, hitbox.knockback_y_force)
 	print(hitbox.damage)
