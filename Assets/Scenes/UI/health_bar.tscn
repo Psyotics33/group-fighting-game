@@ -17,7 +17,7 @@ shadow_color = Color(0, 0, 0, 0.27450982)
 shadow_offset = Vector2(0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owhnr"]
-bg_color = Color(0.6556008, 0.6556009, 0.6556008, 1)
+bg_color = Color(0.8326014, 0.62021226, 1.540184e-06, 1)
 
 [node name="HealthBar" type="ProgressBar" unique_id=896496661]
 z_index = 1

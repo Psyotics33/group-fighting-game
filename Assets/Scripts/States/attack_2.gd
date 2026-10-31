@@ -15,6 +15,7 @@ func enter() -> void:
 	movement.dash(300, 0, parent.direction)
 	super()
 
+
 func process_input(_event: InputEvent) -> State:
 	if Input.is_action_pressed("down_p%s" %[parent.player_id]):
 		parent.set_collision_mask_value(6, false)
@@ -23,9 +24,11 @@ func process_input(_event: InputEvent) -> State:
 	
 	return null
 
+
 func process_physics(_delta: float) -> State:
 	
 	return null
+
 
 func process_frame(delta: float) -> State:
 	if Input.is_action_pressed("jump_p%s" %[parent.player_id]):
@@ -47,6 +50,7 @@ func process_frame(delta: float) -> State:
 			return fall_state
 	
 	return null
+
 
 func exit() -> void:
 	movement.stop()

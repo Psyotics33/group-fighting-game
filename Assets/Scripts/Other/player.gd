@@ -8,6 +8,8 @@ class_name Player
 @export var attack_1_state: State
 @export var attack_2_state: State
 @export var air_attack_basic_state: State
+@export var special_attack_charge: State
+@export var special_attack: State
 
 @export var player_id: int = 1
 @export var coyote_time: int = 10
@@ -34,13 +36,16 @@ var current_combo: int = 0
 var wants_to_attack: bool = false
 var current_attack_buffer: float = attack_buffer
 
+var wants_to_special: bool = false
+
 var current_air_attacks_num: int = air_attacks_num
+
 
 func _process(delta: float) -> void:
 	super(delta)
 	
 	# deals whith action restrictions due to current state
-	if state_machine.current_state == death_state or state_machine.current_state == hit_state or state_machine.current_state == air_attack_basic_state or state_machine.current_state == attack_1_state or state_machine.current_state == attack_2_state:
+	if state_machine.current_state == death_state or state_machine.current_state == hit_state or state_machine.current_state == air_attack_basic_state or state_machine.current_state == attack_1_state or state_machine.current_state == attack_2_state or state_machine.current_state == special_attack:
 		can_act = false
 	else:
 		can_act = true
@@ -88,12 +93,19 @@ func _process(delta: float) -> void:
 	# deals with base attack 
 	if Input.is_action_pressed("base_attack_p%s" %[player_id]):
 		wants_to_attack = true
+		wants_to_special = false
+		current_attack_buffer = attack_buffer
+	# deals whith special attack on ground
+	elif  Input.is_action_pressed("special_p%s" %[player_id]):
+		wants_to_attack = false
+		wants_to_special = true
 		current_attack_buffer = attack_buffer
 	else:
 		current_attack_buffer -= 1 * delta * 60
 	
 	if current_attack_buffer <= 0:
 		wants_to_attack = false
+		wants_to_special = false
 	
 	# deals with base attack combo
 	if wants_to_attack and can_act and is_on_floor() and current_combo < combo_len :
@@ -115,9 +127,17 @@ func _process(delta: float) -> void:
 		if state_machine.current_state == fall_state or state_machine.current_state == jump_state:
 			current_air_attacks_num -= 1
 			state_machine.change_state(air_attack_basic_state)
+	
+	# deals whith special attack on ground
+	if wants_to_special and can_act and is_on_floor() and state_machine.current_state != special_attack_charge:
+		state_machine.change_state(special_attack_charge)
+
+
 
 func _on_health_component_no_health() -> void:
 	state_machine.change_state(death_state)
+
+
 
 func _on_health_component_taking_damage(_damage: int) -> void:
 	pass
