@@ -13,4 +13,5 @@ func _ready() -> void:
 	if parent.player_id == 2:
 		set_collision_layer_value(4, true)
 		set_collision_mask_value(1, true)
+		
 	

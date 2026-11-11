@@ -1,9 +1,8 @@
 [gd_scene format=4 uid="uid://wgpl57a7ndwv"]
 
+[ext_resource type="Script" uid="uid://smehug0cm14x" path="res://Assets/Scripts/Other/map_start_location.gd" id="1_7n7rx"]
 [ext_resource type="Texture2D" uid="uid://db2kvdptftf6l" path="res://Assets/Sprites/TileMaps/Tile map herbe .png" id="1_xfait"]
-[ext_resource type="PackedScene" uid="uid://ngfe0op57e5g" path="res://Assets/Scenes/Characters/invader.tscn" id="2_7pq3n"]
 [ext_resource type="Texture2D" uid="uid://h38h3axdv84u" path="res://Assets/Sprites/TileMaps/PlaceHolderTileMap.png" id="2_n5654"]
-[ext_resource type="PackedScene" uid="uid://cdbqshrrkejqp" path="res://Assets/Scenes/UI/health_bar.tscn" id="4_7n7rx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7pq3n"]
 texture = ExtResource("1_xfait")
@@ -648,7 +647,8 @@ physics_layer_0/collision_layer = 32
 physics_layer_0/collision_mask = 5
 sources/0 = SubResource("TileSetAtlasSource_n5654")
 
-[node name="Map1" type="Node2D" unique_id=459594313]
+[node name="Map1" type="Node2D" unique_id=459594313 groups=["maps"]]
+script = ExtResource("1_7n7rx")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1964804875]
 zoom = Vector2(0.5, 0.5)
@@ -661,24 +661,3 @@ tile_set = SubResource("TileSet_f163v")
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1327695741]
 tile_map_data = PackedByteArray("AAD6//7/AAACAAMAAAD7//7/AAACAAMAAAD8//7/AAACAAMAAAD9//7/AAACAAMAAAD+//7/AAACAAMAAAD///7/AAACAAMAAAAAAP7/AAACAAMAAAABAP7/AAACAAMAAAACAP7/AAACAAMAAAADAP7/AAACAAMAAAAEAP7/AAACAAMAAAAFAP7/AAACAAMAAAD5/wEAAAACAAMAAAD6/wEAAAACAAMAAAD+/wIAAAACAAMAAAD//wIAAAACAAMAAAAAAAIAAAACAAMAAAABAAIAAAACAAMAAAAFAAEAAAACAAMAAAAGAAEAAAACAAMAAAAHAAEAAAACAAMAAAD4/wEAAAACAAMAAAD5//7/AAACAAMAAAAGAP7/AAACAAMAAAA=")
 tile_set = SubResource("TileSet_3oacl")
-
-[node name="Invader" parent="." unique_id=1597681670 instance=ExtResource("2_7pq3n")]
-position = Vector2(-198, 215)
-
-[node name="Invader2" parent="." unique_id=556374652 instance=ExtResource("2_7pq3n")]
-position = Vector2(259, 162)
-player_id = 2
-
-[node name="HealthBar" parent="." unique_id=896496661 node_paths=PackedStringArray("character") instance=ExtResource("4_7n7rx")]
-offset_left = -530.0
-offset_top = -290.0
-offset_right = -50.0
-offset_bottom = -278.0
-character = NodePath("../Invader")
-
-[node name="HealthBar2" parent="." unique_id=1550714237 node_paths=PackedStringArray("character") instance=ExtResource("4_7n7rx")]
-offset_left = 50.0
-offset_top = -290.0
-offset_right = 530.0
-offset_bottom = -278.0
-character = NodePath("../Invader2")

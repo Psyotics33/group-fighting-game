@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ngfe0op57e5g"]
 
-[ext_resource type="Script" uid="uid://bf1af52o1id64" path="res://Assets/Scripts/Other/invader.gd" id="1_p3ut0"]
+[ext_resource type="Script" uid="uid://bf1af52o1id64" path="res://Assets/Scripts/Characters/invader.gd" id="1_p3ut0"]
 [ext_resource type="Shader" uid="uid://xc4isjudhdl4" path="res://Assets/Sprites/Shaders/blink.gdshader" id="2_p3ut0"]
 [ext_resource type="Script" uid="uid://rn54bthpnqxj" path="res://Assets/Scripts/Components/hit_box_component.gd" id="3_gigbc"]
 [ext_resource type="Texture2D" uid="uid://btox4sejgasv7" path="res://Assets/Sprites/Characters/boss_invader.png" id="3_p3ut0"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://dw3gw5bs4lo54" path="res://Assets/Scripts/Components/health_component.gd" id="16_taudd"]
 [ext_resource type="Script" uid="uid://cmi5mxci01n2r" path="res://Assets/Scripts/States/special_attack_charge.gd" id="17_ovx44"]
 [ext_resource type="Script" uid="uid://cedu00dlaqq6i" path="res://Assets/Scripts/States/special_attack.gd" id="18_6vyvo"]
+[ext_resource type="PackedScene" uid="uid://cdbqshrrkejqp" path="res://Assets/Scenes/UI/health_bar.tscn" id="22_6vyvo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mnd0i"]
 resource_local_to_scene = true
@@ -1220,7 +1221,12 @@ _data = {
 radius = 20.0
 height = 62.0
 
-[node name="Invader" type="CharacterBody2D" unique_id=1597681670 node_paths=PackedStringArray("death_state", "hit_state", "fall_state", "jump_state", "attack_1_state", "attack_2_state", "air_attack_basic_state", "special_attack_charge", "special_attack", "animations", "state_machine", "sprite", "orientation", "movement", "health")]
+[sub_resource type="LabelSettings" id="LabelSettings_3oacl"]
+font_size = 12
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Invader" type="CharacterBody2D" unique_id=1597681670 node_paths=PackedStringArray("death_state", "hit_state", "fall_state", "jump_state", "attack_1_state", "attack_2_state", "air_attack_basic_state", "special_attack_charge", "special_attack", "animations", "state_machine", "sprite", "orientation", "movement", "health") groups=["characters"]]
 collision_mask = 48
 script = ExtResource("1_p3ut0")
 death_state = NodePath("StateMachine/Death")
@@ -1301,6 +1307,7 @@ polygon = PackedVector2Array(3, 20, 18, 43, 52, 58, 95, 41, 97, 29, 96, 8, 91, -
 disabled = true
 
 [node name="hitbox_special_attack" type="Area2D" parent="Orientation" unique_id=912829910 node_paths=PackedStringArray("parent")]
+visible = false
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("3_gigbc")
@@ -1454,8 +1461,8 @@ script = ExtResource("15_snhac")
 parent = NodePath("..")
 speed = 400.0
 jump_force = 1000.0
-acceleration = 30.0
-deceleration = 30.0
+acceleration = 40.0
+deceleration = 40.0
 gravity_acceleration = 40.0
 in_air_acceleration = 20.0
 in_air_deceleration = 20.0
@@ -1463,6 +1470,25 @@ in_air_deceleration = 20.0
 [node name="HealthComponent" type="Node" parent="." unique_id=1906075546]
 script = ExtResource("16_taudd")
 max_health = 10
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2049136087]
+
+[node name="HealthBar" parent="CanvasLayer" unique_id=896496661 node_paths=PackedStringArray("character", "label") instance=ExtResource("22_6vyvo")]
+offset_left = 10.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 28.0
+character = NodePath("../..")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="CanvasLayer/HealthBar" unique_id=356606754]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -19.0
+offset_right = 48.0
+offset_bottom = 4.0
+text = "Player"
+label_settings = SubResource("LabelSettings_3oacl")
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_area_entered"]
 [connection signal="no_health" from="HealthComponent" to="." method="_on_health_component_no_health"]

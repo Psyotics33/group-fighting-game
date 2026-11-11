@@ -15,6 +15,8 @@ func process_physics(delta: float) -> State:
 	
 	death_timer -= 1 * delta * 60
 	if death_timer <= 0:
-		pass
+		
+		# must be changed, only temporary
+		get_tree().get_first_node_in_group("game_manager").change_scene("res://Assets/Scenes/UI/main_menu.tscn")
 	
 	return null

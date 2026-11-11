@@ -4,15 +4,18 @@ extends Control
 @onready var settings: Panel = $settings
 @onready var start_button: Button = $VBoxContainer/StartButton
 
+
 func _ready() -> void:
 	v_box_container.visible = true
 	settings.visible = false
 	print(Input.get_connected_joypads())
 	start_button.grab_focus()
 
+
 func _on_start_button_pressed() -> void:
 	print("Start Game")
-	get_tree().change_scene_to_file("res://Assets/Scenes/Maps/map_1.tscn")
+	# changes the scene using the function defined in game_manager script
+	get_tree().get_first_node_in_group("game_manager").change_scene("res://Assets/Scenes/Maps/map_1.tscn")
 
 
 func _on_options_button_pressed() -> void:

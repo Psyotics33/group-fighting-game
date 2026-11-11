@@ -4,6 +4,7 @@ extends ProgressBar
 @onready var damage_bar: ProgressBar = $DamageBar
 
 @export var character: Player
+@export var label: Label
 
 @onready var max_health: int = character.health.max_health
 
@@ -13,6 +14,9 @@ func _ready() -> void:
 	value = max_health
 	damage_bar.max_value = max_health
 	damage_bar.value = max_health
+	label.text = "Player %s" %[character.player_id]
+	if character.player_id == 2:
+		position.x = 390
 
 
 func _process(_delta: float) -> void:

@@ -13,19 +13,24 @@ class_name CharacterBase
 
 @onready var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_multiplier
 
+
 func _ready() -> void:
 	state_machine.init(self, animations)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_pressed("ui_cancel"):
 		get_tree().quit()
 	state_machine.process_input(event)
 
+
 func _physics_process(delta: float) -> void:
 	state_machine.process_physics(delta)
 
+
 func _process(delta: float) -> void:
 	state_machine.process_frame(delta)
+
 
 func _on_health_component_no_health() -> void:
 	pass
